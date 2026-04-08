@@ -1,0 +1,46 @@
+spec_version: 1
+name: support_ticket_triage_env
+version: "0.1.0"
+description: OpenEnv-compatible customer support ticket triage and response prioritisation environment.
+type: space
+runtime: fastapi
+app: server.app:app
+port: 7860
+action: SupportAction
+observation: SupportObservation
+tasks:
+  - easy
+  - medium
+  - hard
+tags:
+  - openenv
+  - customer-support
+  - triage
+  - rl
+metadata:
+  domain: "customer support"
+  max_steps: 10
+  action_space:
+    classify_intent:
+      type: categorical
+      values:
+        - billing
+        - technical
+        - feature request
+        - complaint
+        - other
+    set_priority:
+      type: integer
+      min: 1
+      max: 3
+    draft_reply:
+      type: string
+      max_length: 200
+    submit:
+      type: nullary
+  observation_space:
+    ticket_title: "string"
+    ticket_description: "string"
+    previous_actions: "list[string]"
+    reward_history: "list[float]"
+    decision_log: "list[string]"
